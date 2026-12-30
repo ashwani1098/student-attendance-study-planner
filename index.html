@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyTrack | Attendance &amp; Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <b class="logo">StudyTrack</b>
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="subjects">Subjects</button>
+    <button data-view="timer">Focus timer</button>
+    <button data-view="planner">Study planner</button>
+    <button data-view="data">Reports &amp; data</button>
+    <button id="themeBtn">Dark theme</button>
+  </nav>
+
+  <main>
+    <section id="dashboard">
+      <div class="hero">
+        <div>
+          <h1 id="greeting">Welcome</h1>
+          <p id="summary"></p>
+          <button id="sampleBtn">Load Sample Data</button>
+        </div>
+        <div class="ring big" id="overallRing"><span id="overall">0%</span></div>
+      </div>
+      <div class="grid" id="stats"></div>
+      <h2>Needs attention</h2>
+      <ul id="alerts"></ul>
+    </section>
+
+    <section id="subjects">
+      <h1>Subjects</h1>
+      <form id="subjectForm" class="card row">
+        <input id="nameInput" placeholder="Subject name" aria-label="Subject name" maxlength="40" required>
+        <label>Target % <input id="targetInput" type="number" min="1" max="100" value="75" required></label>
+        <button class="primary">Add subject</button>
+      </form>
+      <div class="grid" id="subjectList"></div>
+    </section>
+
+    <section id="timer" class="center">
+      <h1>Focus timer</h1>
+      <div class="ring huge" id="timerRing"><span id="time">25:00</span></div>
+      <div class="row">
+        <button id="preset25">25m</button>
+        <button id="preset15">15m</button>
+        <button id="startBtn" class="primary">Start</button>
+        <button id="resetTimerBtn">Reset</button>
+      </div>
+    </section>
+
+    <section id="planner">
+      <h1>Study planner</h1>
+      <form id="taskForm" class="card row">
+        <input id="taskInput" placeholder="What will you study?" aria-label="Task" maxlength="80" required>
+        <input id="dateInput" type="date" aria-label="Due date">
+        <button class="primary">Add task</button>
+      </form>
+      <ul id="taskList"></ul>
+    </section>
+
+    <section id="data">
+      <h1>Reports &amp; data</h1>
+      <div class="card row">
+        <button id="exportBtn" class="primary">Export Report (.json)</button>
+        <button id="resetAllBtn" class="danger">Reset All</button>
+      </div>
+      <div id="confirmBox" class="card row" hidden>
+        <span>Delete all subjects, tasks and sessions?</span>
+        <button id="yesBtn" class="danger">Yes, delete</button>
+        <button id="noBtn">Cancel</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
